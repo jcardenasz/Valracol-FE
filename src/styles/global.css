@@ -16,7 +16,7 @@ h1,h2,h3,p,ol,ul,dl,figure{margin:0}
 .sec{padding-top:88px;padding-bottom:88px}
 .h1{font-weight:760;font-size:52px;line-height:1.06;letter-spacing:-0.02em}
 .h2{font-weight:720;font-size:36px;line-height:1.1;letter-spacing:-0.015em}
-.solo-movil{display:none}
+.solo-movil{display:none !important}
 .nav-desk{display:flex}
 
 /* Botones y campos */
@@ -212,7 +212,7 @@ h1,h2,h3,p,ol,ul,dl,figure{margin:0}
 
 @media (max-width: 760px){
 .nav-desk,.solo-desk{display:none !important}
-.solo-movil{display:flex}
+.solo-movil:not([hidden]){display:flex !important}
 .sec,.hero .sec{padding-top:56px;padding-bottom:56px}
 .h1,.fam-izq .h1{font-size:34px}
 .h2{font-size:28px}
