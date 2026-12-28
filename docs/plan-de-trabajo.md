@@ -30,3 +30,18 @@ Lo que espera una decisión de una persona, una línea cada una.
   - A 390 px de ancho no hay desplazamiento horizontal, el menú se recoge en «Menú» y el catálogo se ve en tarjetas.
   - `lang="es"`, título, descripción y `<meta name="robots" content="noindex">`.
   - https://valracol.com abre la versión nueva.
+
+### [ ] T2. Ajustes de la prueba: pie, hover, portada con foto y Nosotros
+
+- Qué: correcciones que pidió el usuario al ver la prueba publicada.
+- Por qué: el pie se ve pobre, varios botones no reaccionan al cursor y la portada no tiene imagen.
+- Termina cuando:
+  - El pie está rediseñado: logo y lema, columnas de productos, enlaces y contacto, y franja final con
+    «© 2026 Valracol S.A.S. BIC».
+  - El botón WhatsApp del menú se vuelve verde (#1F7A45, texto blanco) al pasar el cursor, y el botón
+    flotante responde (se eleva y aclara).
+  - Todo botón y enlace con forma de botón cambia al pasar el cursor y al tener foco.
+  - La portada («Suministro industrial…») lleva una foto de fondo con capa azul y texto legible (4.5:1).
+  - Ya no aparece «conoce el campo»: la sección Nosotros tiene otro título y sin esa frase.
+  - El ícono del botón de tema cambia entre luna y sol según el modo.
+  - Build, pruebas y `npm audit --omit=dev` sin altas ni críticas; sin desborde horizontal a 390 px.
