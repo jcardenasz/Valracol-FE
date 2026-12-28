@@ -13,6 +13,7 @@ Lo que espera una decisión de una persona, una línea cada una.
 - Fotos reales y datos marcados [por confirmar] en el diseño.
 - Número de WhatsApp de Valracol.
 - Clave de Web3Forms para el formulario por correo.
+- T3: páginas del sitio, campos de la ficha de producto y fuente de los datos del catálogo.
 
 ## Tareas
 
@@ -45,3 +46,11 @@ Lo que espera una decisión de una persona, una línea cada una.
   - Ya no aparece «conoce el campo»: la sección Nosotros tiene otro título y sin esa frase.
   - El ícono del botón de tema cambia entre luna y sol según el modo.
   - Build, pruebas y `npm audit --omit=dev` sin altas ni críticas; sin desborde horizontal a 390 px.
+
+### [ ] T3. Sitio de varias páginas y página de detalle por producto
+
+- Qué: pasar del inicio con secciones a páginas propias (Productos, Servicios, Nosotros, Contacto) y una
+  página de detalle por producto, generada desde un archivo de datos del catálogo.
+- Por qué: lo pidió el usuario; además cada página puede posicionarse sola en buscadores.
+- Termina cuando: se definan con el usuario las páginas, los campos de la ficha de producto y de dónde
+  salen los datos (pendiente; ver «Decisiones pendientes»).
