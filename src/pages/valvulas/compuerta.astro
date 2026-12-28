@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { waUrl, greeting } from '../../lib/whatsapp.js';
+
+const specs = [
+  ['Diámetro nominal', '[Rango, p. ej. ½″ a 12″]'],
+  ['Clase de presión (ASME)', '[150, 300, 600…]'],
+  ['Conexión', '[Bridada RF, roscada NPT, soldable]'],
+  ['Material del cuerpo', '[Acero al carbono, acero inoxidable…]'],
+  ['Accionamiento', '[Volante, reductor, actuador]'],
+  ['Norma de fabricación', '[Según fabricante, p. ej. API 600]'],
+  ['Marcas', '[Por confirmar]'],
+];
+const otras = ['Bola', 'Retención', 'Globo', 'Mariposa', 'Aguja'];
+---
+<Layout title="Válvulas de compuerta, Valracol" description="Válvulas de compuerta para líneas de crudo, gas y agua de producción: especificaciones disponibles y cotización en Yopal, Casanare." current>
+<main class="wrap familia">
+<nav aria-label="Ruta" class="ruta">
+<ol>
+<li><a href="/">Inicio</a></li>
+<li aria-hidden="true">/</li>
+<li><a href="/#catalogo">Válvulas</a></li>
+<li aria-hidden="true">/</li>
+<li aria-current="page">Compuerta</li>
+</ol>
+</nav>
+
+<div class="fam-cols">
+<div class="fam-izq">
+<svg role="img" aria-label="Símbolo P&ID de válvula de compuerta" width="72" height="36" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M0 12H6M42 12H48"></path><path d="M6 4L24 12L6 20Z"></path><path d="M42 4L24 12L42 20Z"></path></svg>
+<h1 class="h1">Válvulas de compuerta</h1>
+<p>Para abrir o cerrar por completo una línea de crudo, gas o agua de producción. Trabajan totalmente abiertas o cerradas y, abiertas, casi no generan caída de presión.</p>
+<div data-picture-slot class="slot">Foto real de una válvula de compuerta del inventario</div>
+</div>
+
+<div class="fam-der">
+<h2>Especificaciones disponibles</h2>
+<div class="box specs">
+<table>
+<tbody>
+{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+</tbody>
+</table>
+</div>
+{/* shortcut: la ficha técnica aún no existe; el enlace apunta a la cotización, cambiarlo al PDF cuando haya ficha. */}
+<a href="#cotizar" class="btn btn-md btn-line ficha">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Descargar ficha técnica (PDF)</a>
+
+<div id="cotizar" class="cot-fam">
+<h2>Cotizar válvulas de compuerta</h2>
+<div class="campos">
+<label class="field">Diámetro<select><option>2″</option><option>3″</option><option>4″</option></select></label>
+<label class="field">Clase<select><option>150</option><option>300</option><option>600</option></select></label>
+<label class="field">Conexión<select><option>Bridada</option><option>Roscada</option><option>Soldable</option></select></label>
+<label class="field">Cantidad<input type="number" min="1" placeholder="1"></label>
+</div>
+<div class="acc">
+<a href="/#inicio" class="btn btn-red" style="padding:0 22px">Agregar a la solicitud</a>
+<a href={waUrl(greeting)} target="_blank" rel="noopener">Prefiero escribir por WhatsApp</a>
+</div>
+</div>
+</div>
+</div>
+
+<section aria-labelledby="otras" class="otras">
+<h2 id="otras">Otras familias de válvulas</h2>
+<div>
+{otras.map((n) => <a href="/#catalogo" class="btn btn-md">{n}</a>)}
+</div>
+</section>
+</main>
+</Layout>

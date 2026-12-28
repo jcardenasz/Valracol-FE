@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { waUrl, greeting } from '../lib/whatsapp.js';
+
+const { title, description, home = false, current = false } = Astro.props;
+const p = home ? '' : '/'; // en la página de familia los enlaces vuelven al inicio
+const nav = [['catalogo', 'Productos'], ['generadores', 'Servicios'], ['empresa', 'Nosotros'], ['contacto', 'Contacto']];
+const cotizar = home ? '#inicio' : '#cotizar';
+const hola = waUrl(greeting);
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,700..800&display=swap" rel="stylesheet">
+<script is:inline>
+// Antes del primer pintado, para evitar el destello de tema.
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('tema'); } catch (e) {}
+  if (t !== 'claro' && t !== 'oscuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+  document.documentElement.dataset.tema = t;
+})();
+</script>
+</head>
+<body>
+<header class="cab-bar">
+<div class="wrap cab">
+<a href={home ? '#inicio' : '/'} class="logo"><img src="/valracol-horizontal-negativo.svg" alt="Valracol, Válvulas y Racores de Colombia" width="208" height="52"></a>
+<nav aria-label="Principal" class="nav-desk nav-band">
+{nav.map(([id, label]) => <a href={`${p}#${id}`} class:list={['l', { on: current && id === 'catalogo' }]} aria-current={current && id === 'catalogo' ? 'page' : undefined}>{label}</a>)}
+</nav>
+<div class="acciones">
+<button type="button" class="btn-band btn-tema" id="tema" aria-label="Cambiar a modo oscuro">
+<svg class="ico-luna" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6Z"></path></svg>
+<svg class="ico-sol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</button>
+<button type="button" class="solo-movil btn-band btn-menu" id="menu-btn" aria-expanded="false" aria-controls="menu-movil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menú</button>
+{home && <a href={hola} target="_blank" rel="noopener" class="solo-desk btn-band btn-wa-cab"><WhatsAppIcon size={18} />WhatsApp</a>}
+<a href={cotizar} class="solo-desk btn btn-red cta">Solicitar cotización</a>
+</div>
+</div>
+<nav id="menu-movil" aria-label="Menú" class="solo-movil panel-movil" hidden>
+{nav.map(([id, label]) => <a href={`${p}#${id}`}>{label}</a>)}
+<a href={cotizar} class="btn-red">Solicitar cotización</a>
+</nav>
+</header>
+
+<slot />
+
+<footer class="pie">
+<div class="wrap pie-cols">
+<div class="pie-marca">
+<img src="/valracol-horizontal-negativo.svg" alt="Valracol, Válvulas y Racores de Colombia" width="288" height="72">
+<p>Suministro industrial y servicio a generadores en Yopal y Casanare.</p>
+</div>
+<nav aria-label="Productos">
+<h2>Productos</h2>
+{['Válvulas', 'Racores', 'Ferretería', 'Bolsas y plásticos'].map((t) => <a href={`${p}#catalogo`}>{t}</a>)}
+</nav>
+<nav aria-label="Empresa">
+<h2>Empresa</h2>
+<a href={`${p}#generadores`}>Servicios</a>
+<a href={`${p}#empresa`}>Nosotros</a>
+<a href={`${p}#contacto`}>Contacto</a>
+<a href={cotizar}>Solicitar cotización</a>
+</nav>
+<div class="pie-contacto">
+<h2>Contacto</h2>
+<a href={hola} target="_blank" rel="noopener">WhatsApp</a>
+<a href="mailto:valracol@gmail.com">valracol@gmail.com</a>
+<p>[Dirección por confirmar], Yopal, Casanare</p>
+<p>[Horario por confirmar]</p>
+</div>
+</div>
+<div class="wrap pie-fin">© 2026 Valracol S.A.S. BIC. Todos los derechos reservados.</div>
+</footer>
+
+<a href={hola} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" class="flota"><WhatsAppIcon size={28} /></a>
+
+<script>
+  const root = document.documentElement;
+  const tema = document.getElementById('tema');
+  const label = () => tema.setAttribute('aria-label', root.dataset.tema === 'oscuro' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+  label();
+  tema.addEventListener('click', () => {
+    root.dataset.tema = root.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+    try { localStorage.setItem('tema', root.dataset.tema); } catch (e) {}
+    label();
+  });
+
+  const btn = document.getElementById('menu-btn');
+  const panel = document.getElementById('menu-movil');
+  const setMenu = (open) => { btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; };
+  btn.addEventListener('click', () => setMenu(panel.hidden));
+  panel.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+</script>
+</body>
+</html>

@@ -1,9 +1,0 @@
-.map-container {
-    position: relative;
-    width: auto;
-    max-width: 800px;
-    margin: 0 auto;       
-    padding-bottom: 56.25%; 
-    overflow: hidden;
-    display: block;         
-}

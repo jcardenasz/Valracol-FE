@@ -1,0 +1,307 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+
+const lines = [
+  ['valvulas', 'Válvulas', 'Ej.: válvula de bola 1″, clase 600, roscada'],
+  ['racores', 'Racores', 'Ej.: unión universal de 1″, roscada NPT'],
+  ['ferreteria', 'Ferretería', 'Ej.: brida ciega de 4″, clase 150'],
+  ['plasticos', 'Bolsas y plásticos', 'Ej.: bolsa negra de 70 × 90 cm, calibre 2'],
+  ['generadores', 'Servicio a generadores', 'Ej.: mantenimiento preventivo a generador de 150 kVA'],
+];
+const base = 'M0 12H6M42 12H48';
+// Mariposa y aguja cambian las líneas de entrada del símbolo.
+const baseOf = { Mariposa: 'M0 12H12M36 12H48', Aguja: 'M0 14H6M42 14H48' };
+const valves = [
+  ['Compuerta', 'Abrir o cerrar por completo una línea, con poca caída de presión.', '<path d="M6 4L24 12L6 20Z"/><path d="M42 4L24 12L42 20Z"/>'],
+  ['Bola', 'Cierre rápido de un cuarto de vuelta, con buen sello.', '<path d="M6 4L24 12L6 20Z"/><path d="M42 4L24 12L42 20Z"/><circle cx="24" cy="12" r="5" style="fill: var(--bg)"/>'],
+  ['Retención', 'Dejar pasar el flujo en un solo sentido y evitar el contraflujo.', '<path d="M6 4L24 12L6 20Z"/><path d="M42 4L24 12L42 20Z" fill="currentColor"/>'],
+  ['Globo', 'Regular el caudal con precisión.', '<path d="M6 4L24 12L6 20Z"/><path d="M42 4L24 12L42 20Z"/><circle cx="24" cy="12" r="3.5" fill="currentColor"/>'],
+  ['Mariposa', 'Cierre y regulación en líneas de gran diámetro, con poco peso.', '<path d="M12 3V21M36 3V21"/><circle cx="24" cy="12" r="6"/><path d="M18 18L30 6"/>'],
+  ['Aguja', 'Ajuste fino de caudal en instrumentación y toma de muestras.', '<path d="M6 8L24 14L6 20Z"/><path d="M42 8L24 14L42 20Z"/><path d="M24 14V3M19 3H29"/>'],
+];
+const plastics = [
+  ['Bolsas plásticas', '[Tipos, medidas y calibres por confirmar]'],
+  ['Elementos plásticos', '[Productos por confirmar]'],
+];
+const tabs = [['valvulas', 'Válvulas'], ['racores', 'Racores'], ['plasticos', 'Bolsas y plásticos'], ['ferreteria', 'Ferretería']];
+const cards = [
+  ['Foto: válvulas', 'Válvulas y racores', 'Válvulas de compuerta, bola, retención, globo, mariposa y aguja, con sus racores y conexiones, para crudo, gas y agua de producción.', 'Ver válvulas y racores', '#catalogo'],
+  ['Foto: bolsas y productos plásticos', 'Bolsas y productos plásticos', 'Bolsas y elementos plásticos para empresas. [Tipos, medidas y calibres por confirmar.]', 'Ver plásticos', '#catalogo'],
+  ['Foto: ferretería', 'Ferretería industrial', 'Accesorios y suministros para la operación. [Líneas por confirmar.]', 'Ver ferretería', '#catalogo'],
+  ['Foto: generador en servicio', 'Servicio a generadores', 'Mantenimiento y reparación de generadores de cualquier marca, en taller o en campo.', 'Cómo pedir el servicio', '#generadores'],
+];
+---
+<Layout title="Valracol, suministro industrial y servicio a generadores en Casanare" description="Válvulas, racores, ferretería, bolsas y productos plásticos, y servicio a generadores en Yopal, Casanare. Arme su lista y reciba precio y disponibilidad." home>
+
+<section id="inicio" class="hero">
+<div class="hero-foto"><div class="wrap hero-txt">
+<h1 class="h1">Suministro industrial y servicio a generadores en Casanare</h1>
+<p>Válvulas, racores, ferretería, bolsas y productos plásticos. Arme su lista, mezcle las líneas que necesite y le respondemos con precio y disponibilidad.</p>
+</div></div>
+<div class="wrap hero-hoja">
+<div class="box pedido">
+<div class="pedido-form">
+<h2>Agregue lo que necesita</h2>
+<fieldset class="lineas">
+<legend>Línea</legend>
+<div>
+{lines.map(([id, label, ph], i) => <button type="button" class="linea" data-line={id} data-label={label} data-ph={ph} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+</div>
+</fieldset>
+<label class="field lg">Producto o servicio
+<input type="text" id="desc" class="wide" placeholder={lines[0][2]}></label>
+<div class="fila">
+<label class="field lg qty">Cantidad<input type="number" id="qty" min="1" placeholder="1"></label>
+<label class="field lg unit">Unidad<select id="unit"><option value="und">Unidades</option><option value="paq">Paquetes</option><option value="kg">Kilos</option><option value="m">Metros</option><option value="rollos">Rollos</option><option value="serv">Servicio</option></select></label>
+<button type="button" id="add" class="btn btn-ink">Agregar a la lista</button>
+</div>
+<p class="nota">Incluya medidas, material, calibre o referencia si los conoce. Si no, descríbalo con sus palabras y lo asesoramos.</p>
+</div>
+
+<div class="panel-lista">
+<div class="panel-cab">
+<h2>Su solicitud</h2>
+<span data-count>0 ítems</span>
+</div>
+<ol class="items" id="items" hidden></ol>
+<div class="vacio" id="vacio">Su lista está vacía. Agregue productos o servicios a la izquierda; puede mezclar líneas en una misma solicitud.</div>
+<div class="acc-lista">
+<a href="#cotizar" class="btn btn-red">Continuar con sus datos</a>
+<a href="https://wa.me/" id="wa-lista" target="_blank" rel="noopener" class="btn btn-green" hidden><WhatsAppIcon />Enviar lista por WhatsApp</a>
+<p id="wa-nota" hidden>Se abre WhatsApp con su lista ya escrita.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="suministro">
+<div class="wrap sec seccion" style="gap:32px">
+<h2 class="h2">Qué suministramos</h2>
+<div class="suministro">
+{cards.map(([foto, h, p, mas, href]) => (
+<a href={href} class="card-h">
+<div data-picture-slot class="slot">{foto}</div>
+<div class="cuerpo"><h3>{h}</h3><p>{p}</p><span class="mas">{mas}</span></div>
+</a>
+))}
+</div>
+</div>
+</section>
+
+<section id="catalogo" class="borde-sup">
+<div class="wrap sec seccion" style="gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:640px">
+<h2 class="h2">Catálogo</h2>
+<p style="color:var(--muted)">Cada producto tiene su página con especificaciones. Si no encuentra lo que busca, inclúyalo igual en su solicitud.</p>
+</div>
+<div role="tablist" aria-label="Líneas del catálogo" class="tabs">
+{tabs.map(([id, label], i) => <button type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{label}</button>)}
+</div>
+
+<div role="tabpanel" id="panel-valvulas" aria-labelledby="tab-valvulas" class="tabla-cat">
+<table>
+<thead><tr><th scope="col" class="simb">Símbolo</th><th scope="col">Tipo</th><th scope="col">Para qué se usa</th><th scope="col" class="acc"><span class="sr-only">Acciones</span></th></tr></thead>
+<tbody>
+{valves.map(([name, use, svg]) => (
+<tr>
+<td><svg aria-hidden="true" width="48" height="24" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d={baseOf[name] ?? base}/><Fragment set:html={svg} /></svg></td>
+<td class="tipo">{name}</td>
+<td class="uso">{use}</td>
+<td><div><a href="/valvulas/compuerta/" class="btn btn-sm btn-line">Ver especificaciones</a><a href="#inicio" class="btn btn-sm btn-text">Agregar a la solicitud</a></div></td>
+</tr>
+))}
+</tbody>
+</table>
+</div>
+
+<div role="tabpanel" id="panel-racores" aria-labelledby="tab-racores" class="dashed vacio-cat" hidden>
+<p>Uniones, codos, tees, niples, reducciones y demás conexiones para tubería. [Tipos, materiales y medidas por confirmar.] Describa lo que necesita en su solicitud y le confirmamos disponibilidad.</p>
+<a href="#inicio" class="btn btn-md btn-ink">Agregar a la solicitud</a>
+</div>
+
+<div role="tabpanel" id="panel-plasticos" aria-labelledby="tab-plasticos" class="tabla-cat sin-simbolo" hidden>
+<table>
+<thead><tr><th scope="col">Producto</th><th scope="col">Para qué se usa</th><th scope="col" class="acc"><span class="sr-only">Acciones</span></th></tr></thead>
+<tbody>
+{plastics.map(([name, use]) => (
+<tr>
+<td class="tipo">{name}</td>
+<td class="uso">{use}</td>
+<td><div><a href="#catalogo" class="btn btn-sm btn-line">Ver especificaciones</a><a href="#inicio" class="btn btn-sm btn-text">Agregar a la solicitud</a></div></td>
+</tr>
+))}
+</tbody>
+</table>
+</div>
+
+<div role="tabpanel" id="panel-ferreteria" aria-labelledby="tab-ferreteria" class="dashed vacio-cat" hidden>
+<p>El catálogo de ferretería se está organizando. Mientras tanto, describa lo que necesita en su solicitud y le confirmamos disponibilidad.</p>
+<a href="#inicio" class="btn btn-md btn-ink">Agregar a la solicitud</a>
+</div>
+</div>
+</section>
+
+<section id="generadores" class="generadores borde-sup">
+<div class="wrap sec">
+<div class="gen-txt">
+<h2 class="h2">Servicio a generadores</h2>
+<p>Atendemos generadores de todo tipo, en taller o en campo. [Alcance por confirmar: mantenimiento preventivo, correctivo, repuestos.]</p>
+<div>
+<h3>Para cotizar más rápido, tenga a mano:</h3>
+<ul>
+<li>Marca, modelo y potencia del generador</li>
+<li>Qué necesita: mantenimiento, una falla o repuestos</li>
+<li>Dónde está el equipo y para cuándo lo necesita</li>
+</ul>
+</div>
+<div><a href="#inicio" class="btn btn-ink">Agregar servicio a la solicitud</a></div>
+</div>
+<div data-picture-slot class="slot gen-foto">Foto: técnico trabajando en un generador</div>
+</div>
+</section>
+
+<section id="empresa" class="borde-sup">
+<div class="wrap sec empresa">
+<div class="empresa-cab">
+<h2 class="h2">Sobre Valracol</h2>
+<p>Valracol es una empresa colombiana que suministra ferretería de calidad para la industria y presta servicio a todo tipo de generadores. [Años de experiencia, clientes y cobertura por confirmar.]</p>
+</div>
+<div class="fotos">
+<figure><div data-picture-slot class="slot">Foto: fachada del local</div><figcaption>Sede en Yopal</figcaption></figure>
+<figure><div data-picture-slot class="slot">Foto: inventario</div><figcaption>Inventario disponible</figcaption></figure>
+<figure><div data-picture-slot class="slot">Foto: entrega en su empresa</div><figcaption>Entregas en su empresa</figcaption></figure>
+</div>
+<div class="marcas">
+<h3>Marcas que distribuimos</h3>
+<div><span data-picture-slot="contain">[Marca]</span><span data-picture-slot="contain">[Marca]</span><span data-picture-slot="contain">[Marca]</span><span data-picture-slot="contain">[Marca]</span></div>
+</div>
+</div>
+</section>
+
+<section id="cotizar" class="cotizar borde-sup">
+<div class="wrap sec">
+<form class="box" id="form" novalidate>
+<div class="form-cab">
+<h2>Sus datos para la cotización</h2>
+<p>Los campos con asterisco son obligatorios. Respondemos por correo o WhatsApp en [plazo por confirmar].</p>
+</div>
+<div class="resumen"><span>Su solicitud: <span data-count>0 ítems</span></span><a href="#inicio">Revisar o agregar productos</a></div>
+<div class="campos">
+<label class="field">Nombre *<input type="text" name="name" autocomplete="name" required></label>
+<label class="field">Empresa<input type="text" name="company" autocomplete="organization"></label>
+<label class="field">Celular o WhatsApp *<input type="tel" name="phone" autocomplete="tel" required></label>
+<label class="field">Correo<input type="email" name="email" autocomplete="email"></label>
+<label class="field">Lugar de entrega o del servicio<input type="text" name="place" placeholder="Municipio, empresa o campo"></label>
+<label class="field">Fecha en que lo necesita<input type="date" name="date"></label>
+</div>
+<label class="field">Comentarios<textarea name="notes" rows="4" placeholder="Condiciones de entrega, facturación o cualquier detalle adicional"></textarea></label>
+<p class="nota">¿Tiene una requisición, plano o foto? Envíela a valracol@gmail.com o por WhatsApp e indique su nombre.</p>
+<div class="form-pie">
+<button type="submit" class="btn btn-red">Enviar solicitud</button>
+<p class="nota" id="form-nota" role="status">Por ahora la solicitud se envía por WhatsApp, con sus datos y su lista.</p>
+</div>
+</form>
+
+<aside id="contacto">
+<h2>Contacto directo</h2>
+<dl>
+<dt>WhatsApp</dt><dd class="b">[Número]</dd>
+<dt>Correo</dt><dd class="b"><a href="mailto:valracol@gmail.com">valracol@gmail.com</a></dd>
+<dt>Dirección</dt><dd>Carrera 19 #22-80 (esquina), Yopal, Casanare</dd>
+<dt>Horario</dt><dd>[Por confirmar]</dd>
+</dl>
+<div data-picture-slot class="slot">Mapa del perfil de Google</div>
+</aside>
+</div>
+</section>
+
+<script>
+  import { UNITS, listMessage, formMessage, waUrl } from '../lib/whatsapp.js';
+
+  const $ = (id) => document.getElementById(id);
+  const items = [];
+  let lineLabel = 'Válvulas';
+  const lineBtns = [...document.querySelectorAll('.linea')];
+  const desc = $('desc'), qty = $('qty'), unit = $('unit');
+
+  // Línea: marca el botón, cambia el ejemplo y fija la unidad «servicio» para generadores.
+  lineBtns.forEach((b) => b.addEventListener('click', () => {
+    lineBtns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    lineLabel = b.dataset.label;
+    desc.placeholder = b.dataset.ph;
+    if (b.dataset.line === 'generadores') unit.value = 'serv';
+    else if (unit.value === 'serv') unit.value = 'und';
+  }));
+
+  function render() {
+    const n = items.length;
+    document.querySelectorAll('[data-count]').forEach((e) => (e.textContent = n === 1 ? '1 ítem' : `${n} ítems`));
+    $('items').hidden = $('wa-lista').hidden = $('wa-nota').hidden = n === 0;
+    $('vacio').hidden = n > 0;
+    $('items').replaceChildren(...items.map((it, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="n"></span><div class="txt"><b></b><span></span></div><button type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>';
+      // textContent: la descripción la escribe el usuario y no se inserta como HTML.
+      li.querySelector('.n').textContent = i + 1;
+      li.querySelector('b').textContent = it.desc;
+      li.querySelector('.txt span').textContent = `${it.line}, ${it.qty} ${UNITS[it.unit] || it.unit}`;
+      const rm = li.querySelector('button');
+      rm.setAttribute('aria-label', `Quitar ${it.desc}`);
+      rm.addEventListener('click', () => { items.splice(i, 1); render(); });
+      return li;
+    }));
+    if (n) $('wa-lista').href = waUrl(listMessage(items));
+  }
+
+  function add() {
+    const d = desc.value.trim();
+    if (!d) { desc.focus(); return; }
+    items.push({ line: lineLabel, desc: d, qty: qty.value || '1', unit: unit.value });
+    desc.value = qty.value = '';
+    render();
+    desc.focus();
+  }
+  $('add').addEventListener('click', add);
+  desc.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+
+  // Pestañas del catálogo: una sola abierta, con flechas entre pestañas.
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(t) {
+    tabs.forEach((o) => {
+      const on = o === t;
+      o.setAttribute('aria-selected', String(on));
+      o.tabIndex = on ? 0 : -1;
+      $(o.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      const next = tabs[(i + d + tabs.length) % tabs.length];
+      selectTab(next);
+      next.focus();
+    });
+  });
+
+  // shortcut: sin servidor de correo el formulario termina en WhatsApp; pasar a Web3Forms cuando haya clave.
+  const form = $('form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form));
+    const note = $('form-nota');
+    if (!f.name.trim() || !f.phone.trim()) {
+      note.textContent = 'Escriba su nombre y su celular o WhatsApp para continuar.';
+      form.elements[f.name.trim() ? "phone" : "name"].focus();
+      return;
+    }
+    note.textContent = 'Por ahora la solicitud se envía por WhatsApp, con sus datos y su lista.';
+    window.open(waUrl(formMessage(f, items)), '_blank', 'noopener');
+  });
+
+  render();
+</script>
+</Layout>
