@@ -7,7 +7,7 @@ Se reescribe al cerrar cada sesión, hasta 60 líneas. Los relevos anteriores es
 
 ## Estado
 
-Estructura instalada; en curso la versión de prueba (T1) con el diseño nuevo.
+Sitio en Astro construido en `rediseno` (inicio y compuerta); falta revisarlo en navegador y desplegarlo (T1).
 
 ## Qué está desplegado
 
@@ -19,7 +19,7 @@ Nada todavía. valracol.com muestra la página de parqueo de Spaceship.
 
 ## Ramas
 
-- `rediseno`: la versión nueva (T1).
+- `rediseno`: la versión nueva en Astro (T1), sin publicar ni fusionar.
 
 ## Avisos
 
