@@ -13,3 +13,7 @@ dónde está el detalle: commit, decisión o runbook. Las entradas viejas no se 
 ## 2026-12-28 — Sitio en Astro
 
 - **Código.** Next.js reemplazado por Astro estático con el inicio y la página de compuerta del diseño aprobado; el mensaje de WhatsApp tiene pruebas (`test/whatsapp.test.js`). Despliegue pendiente (T1).
+
+## 2026-12-28 — Ajustes de la prueba
+
+- **Código.** Pie nuevo en columnas, hover y foco en todos los botones, portada con foto de fondo (`public/img/portada.jpg`, pendiente) y Nosotros sin «conoce el campo» (T2 sigue abierta hasta la revisión en el navegador).

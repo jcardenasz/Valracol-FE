@@ -58,15 +58,31 @@ const hola = waUrl(greeting);
 <slot />
 
 <footer class="pie">
-<div class="wrap">
+<div class="wrap pie-cols">
 <div class="pie-marca">
 <img src="/valracol-horizontal-negativo.svg" alt="Valracol, Válvulas y Racores de Colombia" width="288" height="72">
-<span>© 2026 Valracol S.A.S. BIC. Yopal, Casanare.</span>
+<p>Suministro industrial y servicio a generadores en Yopal y Casanare.</p>
 </div>
-{home
-  ? <nav aria-label="Pie de página">{nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
-  : <a href="mailto:valracol@gmail.com">valracol@gmail.com</a>}
+<nav aria-label="Productos">
+<h2>Productos</h2>
+{['Válvulas', 'Racores', 'Ferretería', 'Bolsas y plásticos'].map((t) => <a href={`${p}#catalogo`}>{t}</a>)}
+</nav>
+<nav aria-label="Empresa">
+<h2>Empresa</h2>
+<a href={`${p}#generadores`}>Servicios</a>
+<a href={`${p}#empresa`}>Nosotros</a>
+<a href={`${p}#contacto`}>Contacto</a>
+<a href={cotizar}>Solicitar cotización</a>
+</nav>
+<div class="pie-contacto">
+<h2>Contacto</h2>
+<a href={hola} target="_blank" rel="noopener">WhatsApp</a>
+<a href="mailto:valracol@gmail.com">valracol@gmail.com</a>
+<p>[Dirección por confirmar], Yopal, Casanare</p>
+<p>[Horario por confirmar]</p>
 </div>
+</div>
+<div class="wrap pie-fin">© 2026 Valracol S.A.S. BIC. Todos los derechos reservados.</div>
 </footer>
 
 <a href={hola} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" class="flota"><WhatsAppIcon size={28} /></a>
