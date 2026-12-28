@@ -11,7 +11,9 @@ Sitio en Astro construido en `rediseno` (inicio y compuerta); falta revisarlo en
 
 ## Qué está desplegado
 
-Nada todavía. valracol.com muestra la página de parqueo de Spaceship.
+Rama `rediseno` (prueba, `noindex`) en Cloudflare Pages, proyecto `valracol`: https://valracol.pages.dev, subida directa
+con `npx wrangler pages deploy <carpeta> --project-name valracol --branch main`. Falta conectar valracol.com en Custom domains.
+Para retirarla: quitar el dominio o borrar el proyecto en Cloudflare.
 
 ## Lo primero
 
